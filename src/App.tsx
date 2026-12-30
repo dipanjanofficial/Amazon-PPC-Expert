@@ -545,7 +545,7 @@ export default function App() {
               onClick={() => handleNavigatePage('contact')}
               className="hidden sm:inline-flex items-center px-4 py-2 text-xs font-bold rounded-lg bg-[#F59E0B] text-[#0B1221] hover:bg-[#FBBF24] transition-colors whitespace-nowrap shrink-0 shadow-md shadow-amber-500/20"
             >
-              Hire for PPC
+              Hire For Amazon PPC
             </button>
             <button
               type="button"

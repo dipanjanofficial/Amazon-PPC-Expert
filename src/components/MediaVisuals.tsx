@@ -155,7 +155,7 @@ export const VisualBanner: React.FC<{ visualKey?: string; title: string; compact
             </defs>
             <path d="M0,62 L44,50 L92,44 L140,28 L190,18 L240,8 L240,76 L0,76 Z" fill="url(#optGrad)" />
             <polyline fill="none" stroke="#FCD34D" strokeWidth="2" strokeDasharray="4 4" points="0,20 55,28 110,36 165,48 240,56" />
-            <polyline fill="none" stroke="#34D399" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" points="0,62 44,50 L92,44 140,28 190,18 240,8" />
+            <polyline fill="none" stroke="#34D399" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" points="0,62 44,50 92,44 140,28 190,18 240,8" />
             <circle cx="240" cy="8" r="4" fill="#34D399" />
           </svg>
           <div className="flex justify-between text-[11px] font-mono-num text-indigo-100">

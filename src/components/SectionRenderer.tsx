@@ -625,9 +625,9 @@ export const SectionRenderer: React.FC<SectionRendererProps> = ({
                     )}
                   </div>
 
-                  <div className={`${isCompactGrid ? 'p-3.5' : 'p-6'} flex-1 flex flex-col`}>
+                  <div className={`${isCompactGrid ? 'p-3.5' : 'p-6 sm:p-7'} flex-1 flex flex-col`}>
                     {card.kicker && (
-                      <div className={`text-[11px] font-mono-num font-semibold mb-1.5 ${isDarkBg ? 'text-amber-300' : 'text-blue-700'}`}>
+                      <div className={`text-xs font-mono-num font-bold mb-2 ${isDarkBg ? 'text-amber-300' : 'text-blue-700'}`}>
                         {card.kicker}
                       </div>
                     )}
@@ -639,7 +639,7 @@ export const SectionRenderer: React.FC<SectionRendererProps> = ({
                     </h3>
                     {card.description && (
                       <p
-                        className={`mt-2.5 ${isCompactGrid ? 'text-xs' : BODY_CLASSES[card.textSize || 'sm']} ${isDarkBg ? 'text-slate-200/90' : 'text-slate-600'} flex-1`}
+                        className={`mt-3 ${isCompactGrid ? 'text-xs leading-relaxed' : BODY_CLASSES[card.textSize || 'base']} ${isDarkBg ? 'text-slate-100' : 'text-[#1E293B]'} font-normal flex-1`}
                         style={card.textColor ? { color: card.textColor } : undefined}
                       >
                         {card.description}

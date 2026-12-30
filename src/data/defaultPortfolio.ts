@@ -777,8 +777,8 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       kicker: 'Full-Service Amazon Advertising',
       title: 'End-to-End Amazon PPC Management Services',
       bodyParagraphs: [
-        'I provide complete Amazon PPC management Service including keyword research, campaign creation, Campaign optimization, and performance analysis to help brands increase sales and maximize return on ad spend.',
-        'Whether you are launching a new product catalog or fixing rising ACOS on an established seller account, every engagement follows a transparent, spreadsheet-backed workflow across SP, SB, and SD campaigns.',
+        'I have Scaled Amazon Ads and Tested Lots of products in my 5 Years+ Experience. So I am the Right Person to guide you and Scale your account in a better way in SP, SB & SD. I will prepare my proven Amazon Ads strategy for your Existing Products and Newly Launched Products.',
+        'I provide complete Amazon PPC management Service including keyword research, campaign creation, Campaign optimization, Detailed Report Preparation and performance analysis to help brands increase sales and maximize return on ad spend.',
       ],
       imageUrl: IMG_SERVICES_HERO,
       imageAlt: 'Executive consultant desk showcasing Amazon PPC management workflow',
