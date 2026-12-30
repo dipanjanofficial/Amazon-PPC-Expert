@@ -461,6 +461,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
         'Irrelevant Search Terms Negation.',
         'Budget Optimization for Good performing & Low Performing Campaigns.',
         'Keyword Harvesting from Search Terms Report and Find Out new keywords for New Campaigns.',
+        'Placement Optimization to get Better product Placement in Amazon.',
       ],
       reportTypes: [
         'Campaign Manager Ad Sales and Total Sales Report',
@@ -477,6 +478,9 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
         'Audience Targeting Campaign',
         'Amazon Business Campaign',
         'Amazon AI Creative Agent',
+        'Amazon New Unified Reporting System',
+        'Premium A+ Content Create Using Amazon AI',
+        'Build Brand Store Page Using Amazon AI.',
       ],
       style: { bgTheme: 'white', headingSize: 'xl', bodySize: 'base' },
     },
