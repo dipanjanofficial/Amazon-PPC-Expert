@@ -30,7 +30,7 @@ import {
 import { formatBytes, sanitizeHref, triggerDownload } from '../utils/storage';
 import { BrandsBlock, ProductsBlock } from './BrandsProductsSection';
 import { ContactDetailsBlock, SocialLinksBlock } from './ContactSection';
-import { GrowthLoopWidget, ReportExplorerWidget } from './InteractiveShowcase';
+import { GrowthLoopWidget } from './InteractiveShowcase';
 import { SafeImage, VisualBanner } from './MediaVisuals';
 
 interface SectionRendererProps {
@@ -714,7 +714,6 @@ export const SectionRenderer: React.FC<SectionRendererProps> = ({
       case 'tools-rows':
       case 'custom-wide': {
         const rows = section.rows || [];
-        const isDataAnalysis = section.id === 'exp_data_analysis';
 
         return (
           <div>
@@ -1124,8 +1123,6 @@ export const SectionRenderer: React.FC<SectionRendererProps> = ({
                 );
               })}
             </div>
-
-            {isDataAnalysis && <ReportExplorerWidget />}
           </div>
         );
       }

@@ -7,12 +7,21 @@ export const PROOF_IMG_1 = '/assets/aistudio/1_-_Ad_Sales_Performance_-_October-
 export const PROOF_IMG_2 = '/assets/aistudio/2_-_Total_Sales_Performance_-_October-2026_c1467126.png';
 export const PROOF_IMG_3 = '/assets/aistudio/3_-__Month_On_Month_Sales_Performance_c2d2c232.png';
 
+export const REPORT_IMG_1 = '/assets/aistudio/1_-_Month_On_Month_Amazon_Account_Performance_Overview_624d2936.png';
+export const REPORT_IMG_2 = '/assets/aistudio/2_-_Ad_Type_Performance_Report_585acebe.png';
+export const REPORT_IMG_3 = '/assets/aistudio/3_-_Match_Type_Performance_Report_f4e4d2de.png';
+export const REPORT_IMG_4 = '/assets/aistudio/4_-_Search_Terms_Keyword_Split_Report_034011e6.png';
+export const REPORT_IMG_5 = '/assets/aistudio/5_-_Search_Terms_Keywords_Analysis_Report_f386e4f0.png';
+export const REPORT_IMG_6 = '/assets/aistudio/6_-_Placement_Analysis_Report_afed738d.png';
+export const REPORT_IMG_7 = '/assets/aistudio/7_-_Category_Performance_Report_8b82f851.png';
+export const REPORT_IMG_8 = '/assets/aistudio/8_-_ASIN_Performance_Report_0780d656.png';
+export const REPORT_IMG_9 = '/assets/aistudio/9_-_Hourly_Analysis_Report_501ef90f.png';
+
 export const IMG_SP = '/src/assets/images/amazon_sp_ads_1798609203252.jpg';
 export const IMG_SB = '/src/assets/images/amazon_sb_ads_1798609205480.jpg';
 export const IMG_SD = '/src/assets/images/amazon_sd_ads_1798609204300.jpg';
 export const IMG_SERVICES_HERO = '/src/assets/images/amazon_services_hero_1798609206275.jpg';
 export const IMG_CONTACT_CALL = '/src/assets/images/amazon_contact_call_1798609206881.jpg';
-export const IMG_DATA_PREVIEW = '/src/assets/images/amazon_excel_analytics_1798609207330.jpg';
 
 const RAW_BRANDS: { marketplace: 'USA' | 'UK' | 'India'; names: string[] }[] = [
   {
@@ -571,40 +580,94 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
     {
       id: 'exp_data_analysis',
       pageId: 'experience',
-      navLabel: 'Excel & Google Sheet',
+      navLabel: 'Report Preparation',
       sectionIndex: '07',
       type: 'proof-rows',
-      kicker: 'Spreadsheet Intelligence',
-      title: 'Data Analysis Using Excel and Google Sheet',
-      subtitle: 'Structured Excel and Google Sheets workbooks used to audit campaigns, diagnose problems, and prepare clear monthly performance reports for brand owners.',
+      layout: 'full-image',
+      kicker: 'Excel & Google Sheets Reporting',
+      title: 'Report Preparation Process & Data Analysis Using Excel and Google Sheet',
+      subtitle: 'Structured Excel and Google Sheets reports built to track performance, uncover optimization opportunities, and guide profitable growth. Click Enlarge on any report to inspect full size or Download to save a copy.',
       rows: [
         {
-          id: 'data_row_1',
-          kicker: 'Core Reporting Framework',
-          title: 'Monthly Ad Sales, ACOS & TACOS Performance Dashboard',
-          description: 'Built in Excel and Google Sheets to combine Campaign Manager Ad Sales and Total Sales Reports, Ad Type Report, Cost Type Report, Match Type Report, and Placement Report into one clear monthly decision sheet.',
-          imageUrl: IMG_DATA_PREVIEW,
-          imageAlt: 'Ultrawide monitor displaying clean financial and PPC growth visualizations',
-          highlights: [
-            { label: 'Tools', value: 'Excel & Google Sheets' },
-            { label: 'Cadence', value: 'Weekly & Monthly' },
-            { label: 'Key Views', value: 'Ad Type · Placement · ASIN' },
-          ],
-          uploadedAtLabel: 'Core Workflow Overview',
+          id: 'report_row_1',
+          kicker: 'Report 01 · Account Overview',
+          title: 'Month On Month Amazon Account Performance Overview',
+          description: '',
+          imageUrl: REPORT_IMG_1,
+          imageAlt: 'Month On Month Amazon Account Performance Overview report in Excel and Google Sheets',
+          uploadedAtLabel: '1 of 9',
         },
         {
-          id: 'data_row_2',
-          kicker: 'Search Term Diagnostics',
-          title: 'STR Keyword Split & Performance Workbook',
-          description: 'Deep-dive spreadsheet analysis isolating high-converting search terms, negating irrelevant clicks, and flagging CTO bid limits across every ASIN and product category.',
-          imageUrl: '',
-          visualKey: 'data-placeholder-sheet',
-          highlights: [
-            { label: 'Reports', value: 'STR Split & Performance' },
-            { label: 'Actions', value: 'Harvest · Negate · Bid Tune' },
-            { label: 'Scope', value: 'Category & ASIN Level' },
-          ],
-          uploadedAtLabel: 'Analytical Reporting Suite',
+          id: 'report_row_2',
+          kicker: 'Report 02 · Campaign Mix',
+          title: 'Ad Type Performance Report',
+          description: '',
+          imageUrl: REPORT_IMG_2,
+          imageAlt: 'Ad Type Performance Report breaking down SB, SBV, SD, and SP campaign metrics',
+          uploadedAtLabel: '2 of 9',
+        },
+        {
+          id: 'report_row_3',
+          kicker: 'Report 03 · Targeting Structure',
+          title: 'Match Type Performance Report',
+          description: '',
+          imageUrl: REPORT_IMG_3,
+          imageAlt: 'Match Type Performance Report spreadsheet analysis',
+          uploadedAtLabel: '3 of 9',
+        },
+        {
+          id: 'report_row_4',
+          kicker: 'Report 04 · Search Term Segmentation',
+          title: 'Search Terms Keyword Split Report',
+          description: '',
+          imageUrl: REPORT_IMG_4,
+          imageAlt: 'Search Terms Keyword Split Report spreadsheet analysis',
+          uploadedAtLabel: '4 of 9',
+        },
+        {
+          id: 'report_row_5',
+          kicker: 'Report 05 · Search Term Audit',
+          title: 'Search Terms Keywords Analysis Report',
+          description: '',
+          imageUrl: REPORT_IMG_5,
+          imageAlt: 'Search Terms Keywords Analysis Report spreadsheet analysis',
+          uploadedAtLabel: '5 of 9',
+        },
+        {
+          id: 'report_row_6',
+          kicker: 'Report 06 · Ad Placements',
+          title: 'Placement Analysis Report',
+          description: '',
+          imageUrl: REPORT_IMG_6,
+          imageAlt: 'Placement Analysis Report comparing Other on-Amazon, Top of Search, and Detail Page placements',
+          uploadedAtLabel: '6 of 9',
+        },
+        {
+          id: 'report_row_7',
+          kicker: 'Report 07 · Category Breakdown',
+          title: 'Category Performance Report',
+          description: '',
+          imageUrl: REPORT_IMG_7,
+          imageAlt: 'Category Performance Report spreadsheet analysis',
+          uploadedAtLabel: '7 of 9',
+        },
+        {
+          id: 'report_row_8',
+          kicker: 'Report 08 · Product-Level Audit',
+          title: 'ASIN Performance Report',
+          description: '',
+          imageUrl: REPORT_IMG_8,
+          imageAlt: 'ASIN Performance Report spreadsheet analysis',
+          uploadedAtLabel: '8 of 9',
+        },
+        {
+          id: 'report_row_9',
+          kicker: 'Report 09 · Dayparting Insights',
+          title: 'Hourly Analysis Report',
+          description: '',
+          imageUrl: REPORT_IMG_9,
+          imageAlt: 'Hourly Analysis Report spreadsheet analysis',
+          uploadedAtLabel: '9 of 9',
         },
       ],
       style: { bgTheme: 'amber-light', headingSize: 'xl', bodySize: 'base' },
