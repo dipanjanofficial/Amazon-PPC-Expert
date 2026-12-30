@@ -331,7 +331,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
   version: 2,
   updatedAt: '2026-12-29T00:00:00.000Z',
   settings: {
-    brandName: 'Dipanjan Das',
+    brandName: 'Amazon PPC Expert',
     roleLine: 'Amazon PPC Expert · 5+ Years Experience',
     accentColor: '#F59E0B',
     globalTextScale: 1,

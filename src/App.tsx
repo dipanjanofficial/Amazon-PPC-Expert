@@ -504,13 +504,40 @@ export default function App() {
           ===================================================================== */}
       <header className="sticky top-0 z-40 bg-[#0B1221]/92 backdrop-blur-md border-b border-white/10">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
-          {/* Zone 1: Wordmark */}
+          {/* Zone 1: Custom Brand Logo Wordmark */}
           <button
             type="button"
             onClick={() => handleNavigatePage('experience')}
-            className="font-display font-bold text-lg sm:text-xl tracking-tight text-white whitespace-nowrap shrink-0 text-left"
+            className="group inline-flex items-center gap-2.5 sm:gap-3 whitespace-nowrap shrink-0 text-left focus-visible:rounded-xl"
+            aria-label={data.settings.brandName}
           >
-            {data.settings.brandName}
+            <span className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-[#FBBF24] via-[#F59E0B] to-[#EA580C] shadow-lg shadow-amber-500/25 flex items-center justify-center shrink-0 ring-1 ring-white/25 transition-transform group-hover:scale-105">
+              <svg viewBox="0 0 28 28" className="w-5 h-5 sm:w-6 sm:h-6" fill="none" aria-hidden="true">
+                <rect x="4" y="16" width="4.2" height="7" rx="1.2" fill="#0B1221" fillOpacity="0.88" />
+                <rect x="10.4" y="11.5" width="4.2" height="11.5" rx="1.2" fill="#0B1221" fillOpacity="0.95" />
+                <rect x="16.8" y="6.5" width="4.2" height="16.5" rx="1.2" fill="#0B1221" />
+                <path
+                  d="M4.5 12.2L11.5 7.8L16 10.2L23 4.8M23 4.8H18.8M23 4.8V9"
+                  stroke="#FFFFFF"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
+            <span className="font-display font-bold text-lg sm:text-[1.3rem] tracking-tight flex items-center gap-1.5 leading-none">
+              {data.settings.brandName.toLowerCase() === 'amazon ppc expert' ? (
+                <>
+                  <span className="text-white">Amazon</span>
+                  <span className="bg-gradient-to-r from-[#FCD34D] via-[#FBBF24] to-[#F59E0B] bg-clip-text text-transparent">
+                    PPC
+                  </span>
+                  <span className="text-white">Expert</span>
+                </>
+              ) : (
+                <span className="text-white">{data.settings.brandName}</span>
+              )}
+            </span>
           </button>
 
           {/* Zone 2: Clean single-line page navigation */}
@@ -704,8 +731,36 @@ export default function App() {
       <footer className="bg-[#070C17] border-t border-white/15 text-white">
         <div className="max-w-[1320px] mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div>
-            <div className="font-display font-bold text-xl text-white">{data.settings.brandName}</div>
-            <p className="text-sm text-slate-200 mt-1.5">{data.settings.footerNote}</p>
+            <div className="inline-flex items-center gap-2.5">
+              <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#FBBF24] via-[#F59E0B] to-[#EA580C] shadow-md shadow-amber-500/20 flex items-center justify-center shrink-0 ring-1 ring-white/20">
+                <svg viewBox="0 0 28 28" className="w-5 h-5" fill="none" aria-hidden="true">
+                  <rect x="4" y="16" width="4.2" height="7" rx="1.2" fill="#0B1221" fillOpacity="0.88" />
+                  <rect x="10.4" y="11.5" width="4.2" height="11.5" rx="1.2" fill="#0B1221" fillOpacity="0.95" />
+                  <rect x="16.8" y="6.5" width="4.2" height="16.5" rx="1.2" fill="#0B1221" />
+                  <path
+                    d="M4.5 12.2L11.5 7.8L16 10.2L23 4.8M23 4.8H18.8M23 4.8V9"
+                    stroke="#FFFFFF"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
+              <span className="font-display font-bold text-xl tracking-tight flex items-center gap-1.5">
+                {data.settings.brandName.toLowerCase() === 'amazon ppc expert' ? (
+                  <>
+                    <span className="text-white">Amazon</span>
+                    <span className="bg-gradient-to-r from-[#FCD34D] via-[#FBBF24] to-[#F59E0B] bg-clip-text text-transparent">
+                      PPC
+                    </span>
+                    <span className="text-white">Expert</span>
+                  </>
+                ) : (
+                  <span className="text-white">{data.settings.brandName}</span>
+                )}
+              </span>
+            </div>
+            <p className="text-sm text-slate-200 mt-2">{data.settings.footerNote}</p>
           </div>
           <div className="flex flex-wrap items-center gap-6">
             {PAGES.map((p) => (
