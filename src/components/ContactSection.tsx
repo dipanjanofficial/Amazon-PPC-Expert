@@ -8,7 +8,6 @@ import {
   MapPin,
   Phone,
   Plus,
-  Send,
   Trash2,
   User,
   Video,
@@ -16,7 +15,7 @@ import {
 } from 'lucide-react';
 import { ContactDetailItem, SocialLinkItem } from '../types/portfolio';
 import { copyTextToClipboard, sanitizeHref } from '../utils/storage';
-import { SocialPlatformIcon } from './MediaVisuals';
+import { SafeImage, SocialPlatformIcon } from './MediaVisuals';
 
 const CONTACT_COLORS: Record<ContactDetailItem['type'], string> = {
   text: 'bg-slate-900 text-white',
@@ -27,65 +26,108 @@ const CONTACT_COLORS: Record<ContactDetailItem['type'], string> = {
   location: 'bg-amber-500 text-[#0B1221]',
 };
 
-const SOCIAL_THEMES: Record<string, { bg: string; iconBg: string; border: string; linkText: string }> = {
+const LABEL_BADGE_STYLES: Record<string, string> = {
+  default: 'text-blue-800 bg-blue-50 border-blue-200',
+  email: 'text-blue-800 bg-blue-50 border-blue-200',
+  phone: 'text-emerald-800 bg-emerald-50 border-emerald-200',
+  meeting: 'text-indigo-800 bg-indigo-50 border-indigo-200',
+  location: 'text-amber-900 bg-amber-50 border-amber-300',
+  youtube: 'text-red-700 bg-red-50 border-red-200',
+  instagram: 'text-pink-700 bg-pink-50 border-pink-200',
+  linkedin: 'text-[#0A66C2] bg-sky-50 border-sky-200',
+};
+
+const SOCIAL_THEMES: Record<string, { bg: string; iconBg: string; border: string; btnCls: string }> = {
   LinkedIn: {
     bg: 'bg-gradient-to-br from-[#0A66C2] to-[#004182] text-white',
     iconBg: 'bg-white/15 text-white',
     border: 'border-blue-500/40',
-    linkText: 'text-sky-200 hover:text-white',
-  },
-  YouTube: {
-    bg: 'bg-gradient-to-br from-[#DC2626] to-[#991B1B] text-white',
-    iconBg: 'bg-white/15 text-white',
-    border: 'border-red-500/40',
-    linkText: 'text-red-100 hover:text-white',
-  },
-  Instagram: {
-    bg: 'bg-gradient-to-br from-[#833AB4] via-[#E1306C] to-[#F77737] text-white',
-    iconBg: 'bg-white/15 text-white',
-    border: 'border-pink-400/40',
-    linkText: 'text-pink-100 hover:text-white',
+    btnCls: 'bg-white/15 hover:bg-white/25 text-white border border-white/25',
   },
   WhatsApp: {
     bg: 'bg-gradient-to-br from-[#16A34A] to-[#065F46] text-white',
     iconBg: 'bg-white/15 text-white',
     border: 'border-emerald-500/40',
-    linkText: 'text-emerald-100 hover:text-white',
+    btnCls: 'bg-white/15 hover:bg-white/25 text-white border border-white/25',
+  },
+  YouTube: {
+    bg: 'bg-gradient-to-br from-[#DC2626] to-[#991B1B] text-white',
+    iconBg: 'bg-white/15 text-white',
+    border: 'border-red-500/40',
+    btnCls: 'bg-white/15 hover:bg-white/25 text-white border border-white/25',
+  },
+  Instagram: {
+    bg: 'bg-gradient-to-br from-[#833AB4] via-[#E1306C] to-[#F77737] text-white',
+    iconBg: 'bg-white/15 text-white',
+    border: 'border-pink-400/40',
+    btnCls: 'bg-white/15 hover:bg-white/25 text-white border border-white/25',
   },
   Upwork: {
     bg: 'bg-gradient-to-br from-[#14A800] to-[#0B6B00] text-white',
     iconBg: 'bg-white/15 text-white',
     border: 'border-green-500/40',
-    linkText: 'text-green-100 hover:text-white',
+    btnCls: 'bg-white/15 hover:bg-white/25 text-white border border-white/25',
   },
   default: {
     bg: 'bg-gradient-to-br from-[#0F172A] to-[#1E3A8A] text-white',
     iconBg: 'bg-white/15 text-amber-300',
     border: 'border-slate-700',
-    linkText: 'text-amber-300 hover:text-white',
+    btnCls: 'bg-white/15 hover:bg-white/25 text-white border border-white/25',
   },
 };
 
+function getPlatformAccent(item: ContactDetailItem) {
+  const lower = item.label.toLowerCase();
+  if (lower.includes('youtube')) {
+    return {
+      iconBg: 'bg-gradient-to-br from-[#DC2626] to-[#991B1B] text-white',
+      badge: LABEL_BADGE_STYLES.youtube,
+      platform: 'YouTube' as const,
+    };
+  }
+  if (lower.includes('instagram')) {
+    return {
+      iconBg: 'bg-gradient-to-br from-[#833AB4] via-[#E1306C] to-[#F77737] text-white',
+      badge: LABEL_BADGE_STYLES.instagram,
+      platform: 'Instagram' as const,
+    };
+  }
+  if (lower.includes('linkedin')) {
+    return {
+      iconBg: 'bg-gradient-to-br from-[#0A66C2] to-[#004182] text-white',
+      badge: LABEL_BADGE_STYLES.linkedin,
+      platform: 'LinkedIn' as const,
+    };
+  }
+  if (lower.includes('whatsapp')) {
+    return {
+      iconBg: 'bg-gradient-to-br from-[#16A34A] to-[#065F46] text-white',
+      badge: LABEL_BADGE_STYLES.phone,
+      platform: 'WhatsApp' as const,
+    };
+  }
+  return {
+    iconBg: CONTACT_COLORS[item.type],
+    badge: LABEL_BADGE_STYLES[item.type] || LABEL_BADGE_STYLES.default,
+    platform: null,
+  };
+}
+
 interface ContactDetailsBlockProps {
   details: ContactDetailItem[];
+  imageUrl?: string;
+  imageAlt?: string;
   onNotify: (msg: string) => void;
   isDarkBg?: boolean;
 }
 
 export const ContactDetailsBlock: React.FC<ContactDetailsBlockProps> = ({
   details,
+  imageUrl,
+  imageAlt,
   onNotify,
 }) => {
   const [copiedId, setCopiedId] = useState<string | null>(null);
-  const [formState, setFormState] = useState({
-    name: '',
-    email: '',
-    marketplace: 'Amazon USA',
-    adSpend: '',
-    message: '',
-  });
-  const [errors, setErrors] = useState<Record<string, string>>({});
-  const [submitted, setSubmitted] = useState(false);
 
   const handleCopy = async (id: string, value: string) => {
     const ok = await copyTextToClipboard(value);
@@ -96,9 +138,13 @@ export const ContactDetailsBlock: React.FC<ContactDetailsBlockProps> = ({
     }
   };
 
-  const renderIcon = (type: ContactDetailItem['type']) => {
+  const renderIcon = (item: ContactDetailItem) => {
+    const accent = getPlatformAccent(item);
     const cls = 'w-5 h-5';
-    switch (type) {
+    if (accent.platform) {
+      return <SocialPlatformIcon platform={accent.platform} className={cls} />;
+    }
+    switch (item.type) {
       case 'email':
         return <Mail className={cls} />;
       case 'phone':
@@ -114,182 +160,84 @@ export const ContactDetailsBlock: React.FC<ContactDetailsBlockProps> = ({
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const nextErrors: Record<string, string> = {};
-    if (!formState.name.trim()) nextErrors.name = 'Please enter your name.';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formState.email.trim())) {
-      nextErrors.email = 'Please enter a valid email address.';
-    }
-    if (formState.message.trim().length < 10) {
-      nextErrors.message = 'Please share a brief note about your Amazon account (10+ characters).';
-    }
-    setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) return;
-
-    setSubmitted(true);
-    const subject = encodeURIComponent(`Amazon PPC Inquiry from ${formState.name.trim()} (${formState.marketplace})`);
-    const body = encodeURIComponent(
-      `Name: ${formState.name.trim()}\nEmail: ${formState.email.trim()}\nMarketplace: ${formState.marketplace}\nMonthly Ad Spend: ${formState.adSpend || 'Not specified'}\n\nMessage:\n${formState.message.trim()}`
-    );
-    window.location.href = `mailto:dipanjanofficial66@gmail.com?subject=${subject}&body=${body}`;
-    onNotify('Opening your email client with the inquiry details.');
-  };
-
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      <div className="lg:col-span-6 space-y-3.5">
-        {details.map((item) => (
-          <div
-            key={item.id}
-            className="p-4 sm:p-5 rounded-2xl border border-blue-200/70 bg-white shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex items-start justify-between gap-4"
-          >
-            <div className="flex items-start gap-4 min-w-0">
-              <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${CONTACT_COLORS[item.type]}`}>
-                {renderIcon(item.type)}
-              </div>
-              <div className="min-w-0">
-                <div className="text-xs font-mono-num text-slate-500">{item.label}</div>
-                {item.href ? (
-                  <a
-                    href={sanitizeHref(item.href)}
-                    target={item.href.startsWith('http') ? '_blank' : undefined}
-                    rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    className="font-bold text-sm sm:text-base mt-0.5 inline-flex items-center gap-1 text-[#0B1221] hover:text-blue-700 hover:underline break-all"
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+      {/* Left Side: Highlighted Direct Contact Details */}
+      <div className="lg:col-span-7 space-y-4">
+        {details.map((item) => {
+          const accent = getPlatformAccent(item);
+          const displayLabel = item.label.endsWith(':') ? item.label : `${item.label}:`;
+          return (
+            <div
+              key={item.id}
+              className="p-4 sm:p-5 rounded-2xl border border-blue-200/80 bg-white shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all flex items-center justify-between gap-4"
+            >
+              <div className="flex items-start sm:items-center gap-4 min-w-0">
+                <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 shadow-sm ${accent.iconBg}`}>
+                  {renderIcon(item)}
+                </div>
+                <div className="min-w-0">
+                  <span
+                    className={`inline-block px-2.5 py-0.5 rounded-md border font-display font-bold text-sm sm:text-base tracking-tight ${accent.badge}`}
                   >
-                    {item.value}
-                    {item.href.startsWith('http') && <ArrowUpRight className="w-4 h-4 shrink-0 text-[#D97706]" />}
-                  </a>
-                ) : (
-                  <div className="font-bold text-sm sm:text-base mt-0.5 text-[#0B1221]">{item.value}</div>
-                )}
+                    {displayLabel}
+                  </span>
+                  <div className="mt-1.5">
+                    {item.href ? (
+                      <a
+                        href={sanitizeHref(item.href)}
+                        target={item.href.startsWith('http') ? '_blank' : undefined}
+                        rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                        className="font-bold text-base sm:text-lg inline-flex items-center gap-1.5 text-[#0B1221] hover:text-blue-700 hover:underline break-all"
+                      >
+                        {item.value}
+                        {item.href.startsWith('http') && <ArrowUpRight className="w-4 h-4 shrink-0 text-[#D97706]" />}
+                      </a>
+                    ) : (
+                      <div className="font-bold text-base sm:text-lg text-[#0B1221] leading-snug">{item.value}</div>
+                    )}
+                  </div>
+                </div>
               </div>
-            </div>
 
-            {item.copyable && (
-              <button
-                type="button"
-                onClick={() => handleCopy(item.id, item.href?.startsWith('http') ? item.href : item.value)}
-                aria-label={`Copy ${item.label}`}
-                className="p-2 rounded-lg border border-slate-200 text-slate-500 hover:text-[#0B1221] hover:bg-slate-50 shrink-0 transition-colors"
-              >
-                {copiedId === item.id ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
-              </button>
-            )}
-          </div>
-        ))}
+              {item.copyable && (
+                <button
+                  type="button"
+                  onClick={() => handleCopy(item.id, item.href?.startsWith('http') ? item.href : item.value)}
+                  aria-label={`Copy ${item.label}`}
+                  title={`Copy ${item.label}`}
+                  className="p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:text-[#0B1221] hover:bg-blue-50 hover:border-blue-200 shrink-0 transition-colors"
+                >
+                  {copiedId === item.id ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
+                </button>
+              )}
+            </div>
+          );
+        })}
       </div>
 
-      <div className="lg:col-span-6 p-6 sm:p-8 rounded-2xl border border-slate-800 bg-[#0B1221] text-white shadow-xl">
-        <h3 className="font-display font-bold text-2xl tracking-tight text-white">
-          Start a Project Discussion
-        </h3>
-        <p className="text-sm mt-2 mb-6 text-slate-300">
-          Share your marketplace and monthly goals. Submitting opens a ready-to-send email directly to Dipanjan for a Google Meet or Zoom strategy call.
-        </p>
-
-        {submitted ? (
-          <div className="p-6 rounded-xl bg-emerald-500/15 border border-emerald-400/40 space-y-3">
-            <div className="font-display font-bold text-emerald-300 text-lg">Inquiry Ready to Send</div>
-            <p className="text-sm text-emerald-50">
-              Your email app has been launched with your message addressed to <strong>dipanjanofficial66@gmail.com</strong>. You can also reach out directly on WhatsApp at <strong>+91 7001093722</strong>.
-            </p>
-            <div className="flex flex-wrap gap-2.5 pt-1">
-              <a
-                href="https://wa.me/917001093722"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg bg-emerald-500 text-white hover:bg-emerald-600"
-              >
-                Message on WhatsApp
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
-              <button
-                type="button"
-                onClick={() => {
-                  setSubmitted(false);
-                  setFormState({ name: '', email: '', marketplace: 'Amazon USA', adSpend: '', message: '' });
-                }}
-                className="px-4 py-2 text-xs font-semibold rounded-lg border border-emerald-300/40 text-emerald-100 hover:bg-emerald-500/20"
-              >
-                Send Another Inquiry
-              </button>
-            </div>
+      {/* Right Side: Profile Portrait Card */}
+      <div className="lg:col-span-5 lg:sticky lg:top-40">
+        <div className="rounded-3xl overflow-hidden shadow-2xl border border-blue-200/80 bg-[#0B1221]">
+          <div className="relative aspect-[4/4.3] overflow-hidden bg-gradient-to-br from-slate-800 to-[#0B1221]">
+            <SafeImage
+              src={imageUrl}
+              alt={imageAlt || 'Dipanjan Das — Amazon PPC Expert'}
+              fallbackTitle="Dipanjan Das"
+              isPortrait={true}
+              className="w-full h-full object-cover object-top"
+            />
+            <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0B1221] via-[#0B1221]/60 to-transparent pointer-events-none" />
           </div>
-        ) : (
-          <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-semibold mb-1.5 text-slate-200">Your Name *</label>
-                <input
-                  type="text"
-                  value={formState.name}
-                  onChange={(e) => setFormState((s) => ({ ...s, name: e.target.value }))}
-                  placeholder="Full name or brand"
-                  className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-slate-700 bg-slate-900 text-white placeholder:text-slate-500"
-                />
-                {errors.name && <p className="text-xs text-amber-300 mt-1">{errors.name}</p>}
-              </div>
-              <div>
-                <label className="block text-xs font-semibold mb-1.5 text-slate-200">Work Email *</label>
-                <input
-                  type="email"
-                  value={formState.email}
-                  onChange={(e) => setFormState((s) => ({ ...s, email: e.target.value }))}
-                  placeholder="you@company.com"
-                  className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-slate-700 bg-slate-900 text-white placeholder:text-slate-500"
-                />
-                {errors.email && <p className="text-xs text-amber-300 mt-1">{errors.email}</p>}
-              </div>
+          <div className="px-6 py-5 bg-[#0B1221] border-t border-white/10 text-center">
+            <div className="font-display font-bold text-xl sm:text-2xl text-white tracking-tight">
+              Dipanjan Das
             </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-semibold mb-1.5 text-slate-200">Amazon Marketplace</label>
-                <select
-                  value={formState.marketplace}
-                  onChange={(e) => setFormState((s) => ({ ...s, marketplace: e.target.value }))}
-                  className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-slate-700 bg-slate-900 text-white"
-                >
-                  <option>Amazon USA</option>
-                  <option>Amazon UK</option>
-                  <option>Amazon India</option>
-                  <option>Multiple Marketplaces</option>
-                </select>
-              </div>
-              <div>
-                <label className="block text-xs font-semibold mb-1.5 text-slate-200">Monthly Ad Spend (Optional)</label>
-                <input
-                  type="text"
-                  value={formState.adSpend}
-                  onChange={(e) => setFormState((s) => ({ ...s, adSpend: e.target.value }))}
-                  placeholder="e.g. $5,000 / mo"
-                  className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-slate-700 bg-slate-900 text-white placeholder:text-slate-500"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold mb-1.5 text-slate-200">Account Goals & Details *</label>
-              <textarea
-                rows={4}
-                value={formState.message}
-                onChange={(e) => setFormState((s) => ({ ...s, message: e.target.value }))}
-                placeholder="Share your product category, current ACOS/TACOS goals, or whether you need an account audit or full monthly management."
-                className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-slate-700 bg-slate-900 text-white placeholder:text-slate-500"
-              />
-              {errors.message && <p className="text-xs text-amber-300 mt-1">{errors.message}</p>}
-            </div>
-
-            <button
-              type="submit"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-bold rounded-xl bg-[#F59E0B] text-[#0B1221] hover:bg-[#D97706] hover:text-white transition-colors shadow-lg shadow-amber-500/20"
-            >
-              <Send className="w-4 h-4" />
-              Send Project Inquiry
-            </button>
-          </form>
-        )}
+            <p className="text-sm sm:text-base font-bold text-amber-300 mt-1.5 leading-snug">
+              Amazon PPC Expert with 5 Years + Experience
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -332,7 +280,7 @@ export const SocialLinksBlock: React.FC<SocialLinksBlockProps> = ({
           return (
             <div
               key={item.id}
-              className={`relative rounded-2xl border p-6 flex flex-col justify-between shadow-lg hover:-translate-y-1 transition-transform ${theme.bg} ${theme.border}`}
+              className={`relative rounded-2xl border p-6 flex flex-col justify-between shadow-xl hover:-translate-y-1.5 transition-all ${theme.bg} ${theme.border}`}
             >
               {isEditMode && (
                 <div className="absolute top-2.5 right-2.5 flex items-center gap-1">
@@ -359,10 +307,10 @@ export const SocialLinksBlock: React.FC<SocialLinksBlockProps> = ({
                 <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-5 backdrop-blur-sm ${theme.iconBg}`}>
                   <SocialPlatformIcon platform={item.platform} className="w-6 h-6" />
                 </div>
-                <h3 className="font-display font-bold text-xl text-white">{item.label}</h3>
-                <p className="text-xs font-mono-num mt-0.5 truncate text-white/80">{item.handle}</p>
+                <h3 className="font-display font-bold text-2xl text-white">{item.label}</h3>
+                <p className="text-sm font-mono-num mt-1 truncate text-white/90">{item.handle}</p>
                 {item.description && (
-                  <p className="text-sm mt-3 leading-relaxed text-white/90">{item.description}</p>
+                  <p className="text-sm mt-3 leading-relaxed text-white/95">{item.description}</p>
                 )}
               </div>
 
@@ -370,7 +318,7 @@ export const SocialLinksBlock: React.FC<SocialLinksBlockProps> = ({
                 href={sanitizeHref(item.url)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`mt-6 inline-flex items-center gap-1.5 text-sm font-bold transition-colors ${theme.linkText}`}
+                className={`mt-6 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-colors ${theme.btnCls}`}
               >
                 Connect on {item.platform}
                 <ArrowUpRight className="w-4 h-4" />

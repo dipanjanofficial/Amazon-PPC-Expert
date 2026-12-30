@@ -1138,6 +1138,8 @@ export const SectionRenderer: React.FC<SectionRendererProps> = ({
             {sectionHeader}
             <ContactDetailsBlock
               details={section.contactDetails || []}
+              imageUrl={section.imageUrl}
+              imageAlt={section.imageAlt}
               onNotify={onNotify}
               isDarkBg={isDarkBg}
             />
