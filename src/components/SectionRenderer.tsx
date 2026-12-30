@@ -1,17 +1,25 @@
 import React from 'react';
 import {
+  Activity,
+  AlertTriangle,
   ArrowDown,
   ArrowRight,
   ArrowUp,
   ArrowUpRight,
+  Boxes,
+  CalendarCheck,
   Copy,
   Download,
   Edit3,
   ExternalLink,
   Eye,
+  FileSearch,
   FileText,
   Plus,
+  Sliders,
+  Sparkles,
   Trash2,
+  TrendingUp,
 } from 'lucide-react';
 import {
   AttachmentFile,
@@ -30,7 +38,6 @@ import {
 import { formatBytes, sanitizeHref, triggerDownload } from '../utils/storage';
 import { BrandsBlock, ProductsBlock } from './BrandsProductsSection';
 import { ContactDetailsBlock, SocialLinksBlock } from './ContactSection';
-import { GrowthLoopWidget } from './InteractiveShowcase';
 import { SafeImage, VisualBanner } from './MediaVisuals';
 
 interface SectionRendererProps {
@@ -92,6 +99,89 @@ const AD_TYPE_ACCENTS = [
   'from-amber-500 to-orange-500',
   'from-blue-600 to-indigo-600',
   'from-emerald-500 to-teal-600',
+];
+
+const ACCOUNT_TASKS = [
+  {
+    num: '01',
+    title: 'Inventory Status',
+    description:
+      'I check Inventory Status every Week to Check - Out of Stock ASINs, Low Stock ASINs, Inactive ASIN or any Search Suppressed ASIN in Inventory and update in Google Sheet.',
+    borderCls: 'border-t-blue-600',
+    badgeCls: 'bg-blue-600 text-white',
+    iconCls: 'text-blue-700 bg-blue-50',
+    Icon: Boxes,
+  },
+  {
+    num: '02',
+    title: 'Product Rank',
+    description:
+      'I check Best Seller Rank of Top selling Products where the BSR Rank is improving or Not and update in a Google Sheet.',
+    borderCls: 'border-t-amber-500',
+    badgeCls: 'bg-amber-500 text-[#0B1221]',
+    iconCls: 'text-amber-700 bg-amber-50',
+    Icon: TrendingUp,
+  },
+  {
+    num: '03',
+    title: 'Daily Performance',
+    description:
+      "I check Account's Daily Spend, ACOS, TACOS. Target TACOS under control or not. Target Spend Aligned or not. If they are not aligned with our target Goal, I take necessary Action according to the Current status.",
+    borderCls: 'border-t-emerald-600',
+    badgeCls: 'bg-emerald-600 text-white',
+    iconCls: 'text-emerald-700 bg-emerald-50',
+    Icon: Activity,
+  },
+  {
+    num: '04',
+    title: 'Ads Optimization',
+    description:
+      "I optimize Amazon Ads Campaigns every week according to the Client's given Target Spend, ACOS, Sales and TACOS to increase sales and achieve client's given target.",
+    borderCls: 'border-t-indigo-600',
+    badgeCls: 'bg-indigo-600 text-white',
+    iconCls: 'text-indigo-700 bg-indigo-50',
+    Icon: Sliders,
+  },
+  {
+    num: '05',
+    title: 'Sales Event Preparation',
+    description:
+      'For any Upcoming Sales Event, I suggest Client for Target Spend, Sales, ACOS and TACOS. Also suggest client to Inventory Plan, Deal and Coupon.',
+    borderCls: 'border-t-sky-600',
+    badgeCls: 'bg-sky-600 text-white',
+    iconCls: 'text-sky-700 bg-sky-50',
+    Icon: CalendarCheck,
+  },
+  {
+    num: '06',
+    title: 'Product Page Status',
+    description:
+      'I check Product page for any issue like - Price increase, Review Demerge, Negative Review, Browse Node Change, Images, A+ content, Brand Story and Delivery Time issue.',
+    borderCls: 'border-t-orange-500',
+    badgeCls: 'bg-orange-500 text-white',
+    iconCls: 'text-orange-700 bg-orange-50',
+    Icon: FileSearch,
+  },
+  {
+    num: '07',
+    title: 'Sales Drop Analysis',
+    description:
+      'If Sales dropped for any account, I follow a complete SOP to analysis overall account to find the problem and take action according to that.',
+    borderCls: 'border-t-rose-600',
+    badgeCls: 'bg-rose-600 text-white',
+    iconCls: 'text-rose-700 bg-rose-50',
+    Icon: AlertTriangle,
+  },
+  {
+    num: '08',
+    title: 'New in Amazon',
+    description:
+      'If any New Technology or New Strategy come in Amazon, I test these New things in Amazon to deliver better performance.',
+    borderCls: 'border-t-teal-600',
+    badgeCls: 'bg-teal-600 text-white',
+    iconCls: 'text-teal-700 bg-teal-50',
+    Icon: Sparkles,
+  },
 ];
 
 const HEADING_CLASSES: Record<HeadingSizeOption, string> = {
@@ -457,7 +547,42 @@ export const SectionRenderer: React.FC<SectionRendererProps> = ({
               })}
             </div>
 
-            <GrowthLoopWidget />
+            <div className="rounded-3xl bg-gradient-to-br from-[#0B1221] via-[#172554] to-[#1E3A8A] p-6 sm:p-8 lg:p-10 shadow-2xl border border-blue-900/60">
+              <div className="mb-7 max-w-3xl">
+                <span className="inline-block px-3 py-1 rounded-md bg-amber-400/20 border border-amber-300/40 text-amber-300 font-mono-num text-xs font-bold mb-3">
+                  ACCOUNT MANAGEMENT WORKFLOW
+                </span>
+                <h3 className="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight leading-snug">
+                  Which Task I Work on Each Amazon Account:
+                </h3>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                {ACCOUNT_TASKS.map(({ num, title, description, borderCls, badgeCls, iconCls, Icon }) => (
+                  <article
+                    key={num}
+                    className={`rounded-2xl bg-white border border-slate-200 border-t-4 ${borderCls} p-5 sm:p-6 shadow-lg hover:-translate-y-0.5 transition-transform flex flex-col gap-3`}
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className={`px-2.5 py-1 rounded-lg font-mono-num text-xs font-bold shrink-0 ${badgeCls}`}>
+                          {num}
+                        </span>
+                        <h4 className="font-display font-bold text-lg sm:text-xl text-[#0B1221] leading-snug">
+                          {title}:
+                        </h4>
+                      </div>
+                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${iconCls}`}>
+                        <Icon className="w-5 h-5" />
+                      </div>
+                    </div>
+                    <p className="text-[15px] leading-relaxed text-[#1E293B]">
+                      {description}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </div>
 
             {section.optimizationStrategies && section.optimizationStrategies.length > 0 && (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
