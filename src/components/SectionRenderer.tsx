@@ -576,7 +576,7 @@ export const SectionRenderer: React.FC<SectionRendererProps> = ({
                         <Icon className="w-5 h-5" />
                       </div>
                     </div>
-                    <p className="text-[15px] leading-relaxed text-[#1E293B]">
+                    <p className="text-base sm:text-[17px] leading-relaxed font-medium text-[#0F172A] pt-3 border-t border-slate-100">
                       {description}
                     </p>
                   </article>
@@ -585,38 +585,59 @@ export const SectionRenderer: React.FC<SectionRendererProps> = ({
             </div>
 
             {section.optimizationStrategies && section.optimizationStrategies.length > 0 && (
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div className="p-6 sm:p-7 rounded-2xl bg-gradient-to-br from-[#EFF6FF] to-white border border-blue-200/80">
-                  <h3 className="font-display font-bold text-xl text-[#0B1221] mb-4">
-                    Amazon Ads Optimization Strategy
-                  </h3>
-                  <ul className="space-y-2.5">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-7 items-stretch">
+                {/* Highlighted Panel 1: Amazon Ads Optimization Strategy */}
+                <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[#1E3A8A] via-[#1D4ED8] to-[#0F172A] border border-blue-400/35 shadow-2xl flex flex-col">
+                  <div className="mb-6">
+                    <span className="inline-block px-3 py-1 rounded-md bg-amber-400/20 border border-amber-300/40 text-amber-300 font-mono-num text-xs font-bold mb-3">
+                      PROVEN PLAYBOOK
+                    </span>
+                    <h3 className="font-display font-bold text-2xl sm:text-[1.75rem] text-white tracking-tight leading-snug">
+                      Amazon Ads Optimization Strategy
+                    </h3>
+                  </div>
+                  <ul className="space-y-3 flex-1">
                     {section.optimizationStrategies.map((line, i) => (
-                      <li key={i} className="text-sm text-slate-700 flex items-start gap-3">
-                        <span className="font-mono-num text-xs font-bold text-blue-700 pt-0.5">0{i + 1}</span>
-                        <span>{line}</span>
+                      <li
+                        key={i}
+                        className="p-3.5 sm:p-4 rounded-xl bg-white border border-blue-100 shadow-sm flex items-start gap-3.5 hover:-translate-y-0.5 transition-transform"
+                      >
+                        <span className="px-2.5 py-1 rounded-lg bg-blue-700 text-white font-mono-num text-xs font-bold shrink-0">
+                          {String(i + 1).padStart(2, '0')}
+                        </span>
+                        <span className="text-[15px] sm:text-base font-semibold leading-snug text-[#0F172A]">
+                          {line}
+                        </span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
+                {/* Highlighted Panel 2: New Amazon Ads Features Tested */}
                 {section.newInAmazon && section.newInAmazon.length > 0 && (
-                  <div className="p-6 sm:p-7 rounded-2xl bg-gradient-to-br from-[#FFFBEB] to-white border border-amber-200/80 flex flex-col justify-between">
+                  <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[#064E3B] via-[#0F766E] to-[#0B1221] border border-emerald-400/35 shadow-2xl flex flex-col justify-between">
                     <div>
-                      <h3 className="font-display font-bold text-xl text-[#0B1221] mb-2">
+                      <span className="inline-block px-3 py-1 rounded-md bg-amber-400/20 border border-amber-300/40 text-amber-300 font-mono-num text-xs font-bold mb-3">
+                        EARLY-MOVER TESTING
+                      </span>
+                      <h3 className="font-display font-bold text-2xl sm:text-[1.75rem] text-white tracking-tight leading-snug mb-3">
                         New Amazon Ads Features Tested
                       </h3>
-                      <p className="text-sm text-slate-600 mb-5">
+                      <p className="text-base font-medium text-emerald-50/95 mb-6 leading-relaxed">
                         Hands-on testing of newly rolled-out Amazon Advertising tools to capture early-mover advantage for client brands.
                       </p>
-                      <div className="space-y-3">
+                      <div className="space-y-4">
                         {section.newInAmazon.map((feat, i) => (
                           <div
                             key={feat}
-                            className="p-4 rounded-xl bg-white border border-amber-200 flex items-center justify-between shadow-xs"
+                            className="p-5 rounded-xl bg-white border-l-4 border-amber-400 flex items-center justify-between gap-4 shadow-md hover:-translate-y-0.5 transition-transform"
                           >
-                            <span className="font-display font-bold text-base text-[#0B1221]">{feat}</span>
-                            <span className="font-mono-num text-xs font-bold text-[#B45309]">0{i + 1}</span>
+                            <span className="font-display font-bold text-lg sm:text-xl text-[#0B1221] leading-snug">
+                              {feat}
+                            </span>
+                            <span className="px-3 py-1 rounded-lg bg-amber-400 text-[#0B1221] font-mono-num text-sm font-bold shrink-0">
+                              {String(i + 1).padStart(2, '0')}
+                            </span>
                           </div>
                         ))}
                       </div>
