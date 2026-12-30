@@ -740,7 +740,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
     {
       id: 'exp_cta_contact',
       pageId: 'experience',
-      navLabel: 'Contact CTA',
+      navLabel: 'Contact',
       sectionIndex: '09',
       type: 'cta-banner',
       kicker: 'Ready to Scale Your Account?',
@@ -860,7 +860,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
     {
       id: 'srv_cta',
       pageId: 'services',
-      navLabel: 'Contact CTA',
+      navLabel: 'Contact',
       sectionIndex: '03',
       type: 'cta-banner',
       kicker: 'Start a Conversation',

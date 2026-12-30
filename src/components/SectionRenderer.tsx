@@ -74,7 +74,7 @@ const BG_CLASSES: Record<BackgroundTheme, string> = {
   cobalt: 'bg-gradient-to-br from-[#0B1221] via-[#172554] to-[#1E3A8A] text-white bg-tech-grid',
   emerald: 'bg-gradient-to-br from-[#042F2E] via-[#0B1221] to-[#064E3B] text-white bg-tech-grid',
   indigo: 'bg-gradient-to-br from-[#0F172A] via-[#1E1B4B] to-[#1E3A8A] text-white bg-tech-grid',
-  sunset: 'bg-gradient-to-r from-[#B45309] via-[#D97706] to-[#0B1221] text-white',
+  sunset: 'bg-gradient-to-r from-[#1E40AF] via-[#2563EB] to-[#0F766E] text-white',
 };
 
 const SKILL_ACCENTS = [
@@ -184,14 +184,16 @@ export const SectionRenderer: React.FC<SectionRendererProps> = ({
 
     if (btn.style === 'amber') {
       styleCls = isSunset
-        ? 'bg-[#0B1221] text-amber-300 hover:bg-slate-900 shadow-lg'
+        ? 'bg-[#F59E0B] text-[#0B1221] hover:bg-[#FBBF24] shadow-xl shadow-slate-950/25'
         : 'bg-[#F59E0B] text-[#0B1221] hover:bg-[#FBBF24] shadow-lg shadow-amber-500/25';
     } else if (btn.style === 'primary') {
       styleCls = isDarkBg
         ? 'bg-blue-600 text-white hover:bg-blue-500 shadow-lg shadow-blue-600/25'
         : 'bg-[#0B1221] text-white hover:bg-slate-800 shadow-md';
     } else if (btn.style === 'outline') {
-      styleCls = isDarkBg
+      styleCls = isSunset
+        ? 'border-2 border-white/80 bg-white/10 text-white hover:bg-white/20 backdrop-blur-xs'
+        : isDarkBg
         ? 'border border-white/30 text-white hover:bg-white/10 backdrop-blur-xs'
         : 'border border-slate-300 text-[#0B1221] hover:bg-slate-100';
     } else if (btn.style === 'dark') {
@@ -1165,7 +1167,7 @@ export const SectionRenderer: React.FC<SectionRendererProps> = ({
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <div className="max-w-2xl">
               {section.kicker && (
-                <div className="text-xs font-mono-num font-bold text-amber-200 mb-2">
+                <div className="text-base sm:text-lg font-display font-bold text-[#FEF08A] tracking-wide mb-3">
                   {section.kicker}
                 </div>
               )}
@@ -1176,7 +1178,7 @@ export const SectionRenderer: React.FC<SectionRendererProps> = ({
                 {section.title}
               </h2>
               {section.subtitle && (
-                <p className={`mt-3 ${bodySizeClass} text-white/90`} style={bodyStyle}>
+                <p className={`mt-3.5 ${bodySizeClass} text-white/95`} style={bodyStyle}>
                   {section.subtitle}
                 </p>
               )}

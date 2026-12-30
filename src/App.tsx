@@ -699,21 +699,21 @@ export default function App() {
       </main>
 
       {/* =====================================================================
-          QUIET EXECUTIVE FOOTER (with tiny discreet Owner Lock icon only!)
+          EXECUTIVE FOOTER (High-contrast text, Download Resume CTA, no lock icon)
           ===================================================================== */}
-      <footer className="bg-[#070C17] border-t border-white/10 text-white">
+      <footer className="bg-[#070C17] border-t border-white/15 text-white">
         <div className="max-w-[1320px] mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div>
-            <div className="font-display font-bold text-lg text-white">{data.settings.brandName}</div>
-            <p className="text-xs text-slate-400 mt-1">{data.settings.footerNote}</p>
+            <div className="font-display font-bold text-xl text-white">{data.settings.brandName}</div>
+            <p className="text-sm text-slate-200 mt-1.5">{data.settings.footerNote}</p>
           </div>
-          <div className="flex flex-wrap items-center gap-6 text-xs font-medium text-slate-300">
+          <div className="flex flex-wrap items-center gap-6">
             {PAGES.map((p) => (
               <button
                 key={p.id}
                 type="button"
                 onClick={() => handleNavigatePage(p.id)}
-                className="hover:text-amber-300 transition-colors whitespace-nowrap"
+                className="text-sm font-semibold text-white hover:text-amber-300 transition-colors whitespace-nowrap"
               >
                 {p.label}
               </button>
@@ -721,27 +721,10 @@ export default function App() {
             <button
               type="button"
               onClick={handleResumeDownload}
-              className="inline-flex items-center gap-1.5 hover:text-amber-300 transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold rounded-xl bg-[#F59E0B] text-[#0B1221] hover:bg-[#FBBF24] shadow-lg shadow-amber-500/20 transition-all hover:-translate-y-0.5 whitespace-nowrap"
             >
-              <Download className="w-3.5 h-3.5" />
-              Resume PDF
-            </button>
-            {/* Subtle private Owner Studio access — no text label visible to viewers */}
-            <button
-              type="button"
-              onClick={() => {
-                if (isEditMode) {
-                  setIsEditMode(false);
-                  notify('Owner Studio locked.');
-                } else {
-                  setShowPinModal(true);
-                }
-              }}
-              aria-label="Owner studio"
-              title="Owner studio"
-              className="p-1.5 rounded text-slate-600 hover:text-slate-300 transition-colors"
-            >
-              <Lock className="w-3.5 h-3.5" />
+              <Download className="w-4 h-4" />
+              Download My Resume
             </button>
           </div>
         </div>
