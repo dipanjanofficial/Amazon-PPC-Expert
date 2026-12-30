@@ -626,17 +626,17 @@ export const SectionRenderer: React.FC<SectionRendererProps> = ({
                       <p className="text-base font-medium text-emerald-50/95 mb-6 leading-relaxed">
                         Hands-on testing of newly rolled-out Amazon Advertising tools to capture early-mover advantage for client brands.
                       </p>
-                      <div className="space-y-4">
+                      <div className="space-y-3.5">
                         {section.newInAmazon.map((feat, i) => (
                           <div
                             key={feat}
-                            className="p-5 rounded-xl bg-white border-l-4 border-amber-400 flex items-center justify-between gap-4 shadow-md hover:-translate-y-0.5 transition-transform"
+                            className="p-4 sm:p-5 rounded-xl bg-white border-l-4 border-amber-400 flex items-center gap-4 shadow-md hover:-translate-y-0.5 transition-transform"
                           >
-                            <span className="font-display font-bold text-lg sm:text-xl text-[#0B1221] leading-snug">
-                              {feat}
-                            </span>
-                            <span className="px-3 py-1 rounded-lg bg-amber-400 text-[#0B1221] font-mono-num text-sm font-bold shrink-0">
+                            <span className="px-2.5 py-1 rounded-lg bg-amber-400 text-[#0B1221] font-mono-num text-sm font-bold shrink-0">
                               {String(i + 1).padStart(2, '0')}
+                            </span>
+                            <span className="font-display font-bold text-base sm:text-lg text-[#0B1221] leading-snug">
+                              {feat}
                             </span>
                           </div>
                         ))}
