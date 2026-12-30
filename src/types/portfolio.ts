@@ -163,6 +163,7 @@ export interface PortfolioSection {
   document?: AttachmentFile | null;
   ctaButtons?: CtaButton[];
   style?: StyleConfig;
+  layout?: 'split' | 'full-image';
   gridColumns?: number; // 2 to 8 columns for card grids
   // Type-specific payloads
   metrics?: MetricItem[];

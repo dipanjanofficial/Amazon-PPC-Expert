@@ -131,30 +131,70 @@ export default function App() {
     [data.sections, activePage]
   );
 
-  // Track active section in section-jump bar via IntersectionObserver
+  const sectionBtnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+
+  // Deterministic scroll-position spy so NO section is ever skipped scrolling up or down
   useEffect(() => {
     if (pageSections.length === 0) return;
-    setActiveSectionId(pageSections[0].id);
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]?.target.id) {
-          setActiveSectionId(visible[0].target.id);
+    let rafId = 0;
+    const computeActive = () => {
+      rafId = 0;
+      const scrollY = window.scrollY;
+      const viewportH = window.innerHeight;
+      const docH = document.documentElement.scrollHeight;
+
+      // At very bottom of page -> highlight last section
+      if (scrollY + viewportH >= docH - 60) {
+        const lastId = pageSections[pageSections.length - 1].id;
+        setActiveSectionId((prev) => (prev === lastId ? prev : lastId));
+        return;
+      }
+
+      // Anchor line slightly below the sticky header + section-jump strip (~155px)
+      const anchorY = 175;
+      let currentId = pageSections[0].id;
+      for (const sec of pageSections) {
+        const el = document.getElementById(sec.id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= anchorY) {
+          currentId = sec.id;
+        } else {
+          break;
         }
-      },
-      { rootMargin: '-140px 0px -55% 0px', threshold: 0.05 }
-    );
+      }
+      setActiveSectionId((prev) => (prev === currentId ? prev : currentId));
+    };
 
-    pageSections.forEach((sec) => {
-      const el = document.getElementById(sec.id);
-      if (el) observer.observe(el);
-    });
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(computeActive);
+      }
+    };
 
-    return () => observer.disconnect();
+    computeActive();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, [pageSections]);
+
+  const sectionStripRef = useRef<HTMLDivElement | null>(null);
+
+  // Keep active section pill scrolled cleanly into view horizontally ONLY (never tugs vertical scroll)
+  useEffect(() => {
+    const strip = sectionStripRef.current;
+    const btn = sectionBtnRefs.current[activeSectionId];
+    if (strip && btn) {
+      const targetLeft = btn.offsetLeft - strip.clientWidth / 2 + btn.offsetWidth / 2;
+      strip.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+    }
+  }, [activeSectionId]);
 
   const handleNavigatePage = (page: PageId) => {
     setActivePage(page);
@@ -518,23 +558,35 @@ export default function App() {
           </div>
         </div>
 
-        {/* Section Jump Strip (Visible on every page, all section names clickable!) */}
-        <div className="hidden md:block border-t border-white/8 bg-[#0E172B]/95">
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 h-10 flex items-center gap-1.5 overflow-x-auto clean-scroll-dark">
+        {/* High-Contrast Section Jump Bar (Always visible, crisp numbers & names) */}
+        <div className="border-t border-white/12 bg-[#0F172A]">
+          <div
+            ref={sectionStripRef}
+            className="max-w-[1440px] mx-auto px-4 sm:px-8 py-2.5 flex items-center gap-2 overflow-x-auto clean-scroll-dark"
+          >
             {pageSections.map((sec, idx) => {
               const active = activeSectionId === sec.id;
               return (
                 <button
                   key={sec.id}
+                  ref={(el) => {
+                    sectionBtnRefs.current[sec.id] = el;
+                  }}
                   type="button"
                   onClick={() => scrollToSection(sec.id)}
-                  className={`px-2.5 py-1 text-xs rounded-md transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
+                  className={`px-3 py-1.5 rounded-lg text-[13px] transition-all whitespace-nowrap shrink-0 flex items-center gap-2 border ${
                     active
-                      ? 'bg-amber-500/20 text-amber-300 font-semibold border border-amber-400/40'
-                      : 'text-slate-300/80 hover:text-white hover:bg-white/8 border border-transparent'
+                      ? 'bg-[#F59E0B] text-[#0B1221] font-bold border-[#F59E0B] shadow-md shadow-amber-500/25'
+                      : 'bg-white/6 text-white/90 font-medium border-white/12 hover:bg-white/14 hover:border-white/25 hover:text-white'
                   }`}
                 >
-                  <span className="font-mono-num text-[10px] opacity-80">
+                  <span
+                    className={`font-mono-num text-[11px] font-bold px-1.5 py-0.5 rounded ${
+                      active
+                        ? 'bg-[#0B1221] text-amber-300'
+                        : 'bg-white/12 text-amber-300'
+                    }`}
+                  >
                     {String(idx + 1).padStart(2, '0')}
                   </span>
                   <span>{sec.navLabel}</span>

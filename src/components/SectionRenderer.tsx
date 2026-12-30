@@ -755,8 +755,180 @@ export const SectionRenderer: React.FC<SectionRendererProps> = ({
               )}
             </div>
 
-            <div className="space-y-6">
-              {rows.map((row, rowIdx) => (
+            <div className={section.layout === 'full-image' ? 'space-y-10' : 'space-y-6'}>
+              {rows.map((row, rowIdx) => {
+                // FULL-WIDTH SINGLE-IMAGE ROW (no 2-column split!)
+                if (section.layout === 'full-image') {
+                  const fileExt = row.imageUrl?.toLowerCase().includes('.jpg') ? 'jpg' : 'png';
+                  const downloadFilename = `${String(rowIdx + 1).padStart(2, '0')}_${row.title.replace(/[^a-zA-Z0-9-]+/g, '_')}.${fileExt}`;
+
+                  return (
+                    <article
+                      key={row.id}
+                      className={`rounded-2xl overflow-hidden shadow-2xl border transition-all ${
+                        isDarkBg
+                          ? 'bg-[#071822]/90 border-white/15 backdrop-blur-sm'
+                          : 'bg-white border-slate-200'
+                      }`}
+                    >
+                      {/* Clean Row Top Bar: Number + Title + Enlarge & Download */}
+                      <div
+                        className={`px-5 sm:px-7 py-4 border-b flex flex-wrap items-center justify-between gap-4 ${
+                          isDarkBg ? 'bg-[#0B1221]/90 border-white/10' : 'bg-slate-50 border-slate-200'
+                        }`}
+                      >
+                        <div className="flex items-center gap-3.5 min-w-0">
+                          <span className="w-9 h-9 rounded-lg bg-[#F59E0B] text-[#0B1221] font-display font-bold font-mono-num text-sm flex items-center justify-center shrink-0">
+                            {String(rowIdx + 1).padStart(2, '0')}
+                          </span>
+                          <div className="min-w-0">
+                            <h3
+                              className={`font-display font-bold text-lg sm:text-xl tracking-tight leading-snug ${
+                                isDarkBg ? 'text-white' : 'text-[#0B1221]'
+                              }`}
+                              style={row.headingColor ? { color: row.headingColor } : undefined}
+                            >
+                              {row.title}
+                            </h3>
+                            {row.kicker && (
+                              <div className={`text-xs font-mono-num mt-0.5 ${isDarkBg ? 'text-emerald-300' : 'text-slate-500'}`}>
+                                {row.kicker}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-2 shrink-0">
+                          {row.imageUrl && (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  onOpenViewer(
+                                    {
+                                      id: row.id,
+                                      name: downloadFilename,
+                                      mimeType: fileExt === 'jpg' ? 'image/jpeg' : 'image/png',
+                                      size: 0,
+                                      url: row.imageUrl!,
+                                      uploadedAt: row.uploadedAtLabel || '',
+                                    },
+                                    row.title
+                                  )
+                                }
+                                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-lg bg-white text-[#0B1221] hover:bg-slate-100 border border-slate-200 shadow-xs transition-colors whitespace-nowrap"
+                              >
+                                <Eye className="w-3.5 h-3.5 text-blue-700" />
+                                Enlarge
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handleDownload(
+                                    row.imageUrl!,
+                                    downloadFilename,
+                                    fileExt === 'jpg' ? 'image/jpeg' : 'image/png'
+                                  )
+                                }
+                                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-lg bg-[#F59E0B] text-[#0B1221] hover:bg-[#FBBF24] transition-colors whitespace-nowrap"
+                              >
+                                <Download className="w-3.5 h-3.5" />
+                                Download
+                              </button>
+                            </>
+                          )}
+
+                          {isEditMode && (
+                            <div className="flex items-center gap-1 pl-1">
+                              <button
+                                type="button"
+                                onClick={() => onEditRow(section.id, row)}
+                                className="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-semibold rounded-lg bg-amber-100 border border-amber-300 text-amber-950 hover:bg-amber-200"
+                              >
+                                <Edit3 className="w-3.5 h-3.5" />
+                                Edit
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => onDuplicateRow(section.id, row.id)}
+                                aria-label="Duplicate row"
+                                className="p-2 rounded-lg bg-white text-slate-800 hover:bg-slate-100 border border-slate-200"
+                              >
+                                <Copy className="w-3.5 h-3.5" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => onMoveRow(section.id, row.id, 'up')}
+                                disabled={rowIdx === 0}
+                                aria-label="Move row up"
+                                className="p-2 rounded-lg bg-white text-slate-800 hover:bg-slate-100 border border-slate-200 disabled:opacity-30"
+                              >
+                                <ArrowUp className="w-3.5 h-3.5" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => onMoveRow(section.id, row.id, 'down')}
+                                disabled={rowIdx === rows.length - 1}
+                                aria-label="Move row down"
+                                className="p-2 rounded-lg bg-white text-slate-800 hover:bg-slate-100 border border-slate-200 disabled:opacity-30"
+                              >
+                                <ArrowDown className="w-3.5 h-3.5" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => onDeleteRow(section.id, row.id)}
+                                aria-label="Delete row"
+                                className="p-2 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 border border-red-200"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Full-Width Uncropped Single Image */}
+                      <div
+                        className={`w-full bg-white ${row.imageUrl ? 'cursor-zoom-in group relative' : ''}`}
+                        onClick={() => {
+                          if (row.imageUrl) {
+                            onOpenViewer(
+                              {
+                                id: row.id,
+                                name: downloadFilename,
+                                mimeType: fileExt === 'jpg' ? 'image/jpeg' : 'image/png',
+                                size: 0,
+                                url: row.imageUrl,
+                                uploadedAt: row.uploadedAtLabel || '',
+                              },
+                              row.title
+                            );
+                          }
+                        }}
+                      >
+                        {row.imageUrl ? (
+                          <img
+                            src={row.imageUrl}
+                            alt={row.imageAlt || row.title}
+                            referrerPolicy="no-referrer"
+                            className="w-full h-auto block"
+                          />
+                        ) : (
+                          <VisualBanner visualKey={row.visualKey} title={row.title} />
+                        )}
+                      </div>
+
+                      {row.description && (
+                        <div className={`px-6 py-4 text-sm ${isDarkBg ? 'text-slate-200 border-t border-white/10' : 'text-slate-600 border-t border-slate-200'}`}>
+                          {row.description}
+                        </div>
+                      )}
+                    </article>
+                  );
+                }
+
+                // STANDARD 2-COLUMN SPLIT SHOWCASE ROW (Data Analysis / Tools)
+                return (
                 <article
                   key={row.id}
                   className={`relative rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch shadow-lg border transition-all ${
@@ -949,7 +1121,8 @@ export const SectionRenderer: React.FC<SectionRendererProps> = ({
                     </div>
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
 
             {isDataAnalysis && <ReportExplorerWidget />}

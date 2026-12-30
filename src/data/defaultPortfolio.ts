@@ -3,6 +3,10 @@ import { BrandItem, PortfolioData, ProductItem } from '../types/portfolio';
 export const USER_PHOTO_PATH = '/assets/aistudio/Dipanjan-My_Photo_03718d29.png';
 export const USER_RESUME_PATH = '/assets/aistudio/Amazon_Resume_-_Dipanjan_6a9f440f.pdf';
 
+export const PROOF_IMG_1 = '/assets/aistudio/1_-_Ad_Sales_Performance_-_October-2026_867d2547.png';
+export const PROOF_IMG_2 = '/assets/aistudio/2_-_Total_Sales_Performance_-_October-2026_c1467126.png';
+export const PROOF_IMG_3 = '/assets/aistudio/3_-__Month_On_Month_Sales_Performance_c2d2c232.png';
+
 export const IMG_SP = '/src/assets/images/amazon_sp_ads_1798609203252.jpg';
 export const IMG_SB = '/src/assets/images/amazon_sb_ads_1798609205480.jpg';
 export const IMG_SD = '/src/assets/images/amazon_sd_ads_1798609204300.jpg';
@@ -529,46 +533,37 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       navLabel: 'Sales Achievement Proof',
       sectionIndex: '06',
       type: 'proof-rows',
+      layout: 'full-image',
       kicker: 'Verified Performance Showcase',
       title: 'Sales Achievement Proof',
-      subtitle: 'Real campaign scaling frameworks, profitable ACOS/TACOS turnaround approaches, and verified account performance snapshots managed across Amazon Seller Central.',
+      subtitle: 'Real Amazon Seller Central and Amazon Ads performance screenshots. Click Enlarge on any row to view full resolution or Download to save a copy.',
       rows: [
         {
           id: 'proof_row_1',
-          kicker: 'Full-Funnel Revenue Scaling',
-          title: 'Multi-Category Account Scaling & Ad Sales Growth',
-          description: 'Structured Sponsored Products, Sponsored Brands, and Sponsored Display architecture focused on isolating top-converting exact match terms while expanding profitable sales month over month across US, UK, and India catalogs.',
-          imageUrl: '',
-          visualKey: 'proof-placeholder-growth',
-          highlights: [
-            { label: 'Focus', value: 'Sales Scale & ACOS Control' },
-            { label: 'Ad Types', value: 'SP · SB · SD' },
-            { label: 'Reporting', value: 'Weekly & Monthly' },
-          ],
-          uploadedAtLabel: 'Case Study Framework',
-          ctaButtons: [
-            {
-              id: 'btn_proof_1_contact',
-              label: 'Request Live Account Walkthrough',
-              actionType: 'page',
-              target: 'contact',
-              style: 'amber',
-            },
-          ],
+          kicker: 'October 2026 · Amazon Ads',
+          title: 'Ad Sales Performance - October-2026',
+          description: '',
+          imageUrl: PROOF_IMG_1,
+          imageAlt: 'Ad Sales Performance - October-2026 showing ₹26,59,083.19 ad sales and 18.15% ACOS',
+          uploadedAtLabel: '1 of 3',
         },
         {
           id: 'proof_row_2',
-          kicker: 'Efficiency & Turnaround Record',
-          title: 'ACOS & TACOS Optimization & Wasted Spend Control',
-          description: 'Systematic bid calibration for zero-impression targets, high-ACOS leakage, and CTO limit protection — paired with weekly Search Term Report negation and keyword harvesting to boost net profitability.',
-          imageUrl: '',
-          visualKey: 'proof-placeholder-efficiency',
-          highlights: [
-            { label: 'Focus', value: 'CPC & Waste Reduction' },
-            { label: 'Method', value: 'STR Negation & Harvesting' },
-            { label: 'Governance', value: 'Bid & Budget Pacing' },
-          ],
-          uploadedAtLabel: 'Optimization Framework',
+          kicker: 'October 2026 · Seller Central',
+          title: 'Total Sales Performance - October-2026',
+          description: '',
+          imageUrl: PROOF_IMG_2,
+          imageAlt: 'Total Sales Performance - October-2026 showing ₹46,42,464.50 ordered product sales',
+          uploadedAtLabel: '2 of 3',
+        },
+        {
+          id: 'proof_row_3',
+          kicker: '2-Year Growth Record',
+          title: 'Month On Month Sales Performance',
+          description: '',
+          imageUrl: PROOF_IMG_3,
+          imageAlt: 'Month On Month Sales Performance table showing ₹8,20,33,079.87 cumulative ordered product sales',
+          uploadedAtLabel: '3 of 3',
         },
       ],
       style: { bgTheme: 'emerald', headingSize: 'xl', bodySize: 'base' },
