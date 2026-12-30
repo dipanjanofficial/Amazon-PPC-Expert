@@ -9,18 +9,6 @@ const MARKET_COLORS: Record<'USA' | 'UK' | 'India', { tab: string; stripe: strin
   India: { tab: 'bg-emerald-600 text-white', stripe: 'border-t-emerald-600', label: 'text-emerald-700' },
 };
 
-const CAT_ACCENTS = [
-  'bg-blue-600 text-white',
-  'bg-amber-500 text-[#0B1221]',
-  'bg-emerald-600 text-white',
-  'bg-indigo-600 text-white',
-  'bg-teal-600 text-white',
-  'bg-orange-600 text-white',
-  'bg-rose-600 text-white',
-  'bg-sky-600 text-white',
-  'bg-slate-800 text-white',
-];
-
 interface BrandsBlockProps {
   brands: BrandItem[];
   isEditMode: boolean;
@@ -253,6 +241,18 @@ interface ProductsBlockProps {
   isDarkBg?: boolean;
 }
 
+const PRODUCT_CATEGORY_STYLES = [
+  { tab: 'bg-blue-600 text-white', stripe: 'border-t-blue-600', label: 'text-blue-700', border: 'border-blue-200/80' },
+  { tab: 'bg-amber-500 text-[#0B1221]', stripe: 'border-t-amber-500', label: 'text-amber-700', border: 'border-amber-200/80' },
+  { tab: 'bg-emerald-600 text-white', stripe: 'border-t-emerald-600', label: 'text-emerald-700', border: 'border-emerald-200/80' },
+  { tab: 'bg-indigo-600 text-white', stripe: 'border-t-indigo-600', label: 'text-indigo-700', border: 'border-indigo-200/80' },
+  { tab: 'bg-teal-600 text-white', stripe: 'border-t-teal-600', label: 'text-teal-700', border: 'border-teal-200/80' },
+  { tab: 'bg-orange-600 text-white', stripe: 'border-t-orange-600', label: 'text-orange-700', border: 'border-orange-200/80' },
+  { tab: 'bg-rose-600 text-white', stripe: 'border-t-rose-600', label: 'text-rose-700', border: 'border-rose-200/80' },
+  { tab: 'bg-sky-600 text-white', stripe: 'border-t-sky-600', label: 'text-sky-700', border: 'border-sky-200/80' },
+  { tab: 'bg-slate-800 text-white', stripe: 'border-t-slate-800', label: 'text-slate-700', border: 'border-slate-200/80' },
+];
+
 export const ProductsBlock: React.FC<ProductsBlockProps> = ({
   products,
   isEditMode,
@@ -270,6 +270,25 @@ export const ProductsBlock: React.FC<ProductsBlockProps> = ({
       map.set(p.category, (map.get(p.category) || 0) + 1);
     });
     return Array.from(map.entries());
+  }, [products]);
+
+  const catStyleMap = useMemo(() => {
+    const map = new Map<string, typeof PRODUCT_CATEGORY_STYLES[number]>();
+    categories.forEach(([cat], idx) => {
+      map.set(cat, PRODUCT_CATEGORY_STYLES[idx % PRODUCT_CATEGORY_STYLES.length]);
+    });
+    return map;
+  }, [categories]);
+
+  // Animated dual-row product marquee matching BrandsBlock style
+  const marqueeRowA = useMemo(() => {
+    const slice = products.slice(0, 32);
+    return [...slice, ...slice];
+  }, [products]);
+
+  const marqueeRowB = useMemo(() => {
+    const slice = products.slice(32, 64);
+    return [...slice, ...slice];
   }, [products]);
 
   const filtered = useMemo(() => {
@@ -304,10 +323,37 @@ export const ProductsBlock: React.FC<ProductsBlockProps> = ({
   };
 
   return (
-    <div className="space-y-7">
+    <div className="space-y-8">
+      {/* Animated Dual-Row Product Marquee (Same Executive Style as Amazon Brands) */}
+      <div className="rounded-2xl bg-[#0B1221] text-white py-5 overflow-hidden border border-slate-800 space-y-3 shadow-lg">
+        <div className="animate-marquee gap-3.5 px-2">
+          {marqueeRowA.map((p, i) => (
+            <span
+              key={`pa_${p.id}_${i}`}
+              className="px-4 py-1.5 rounded-lg bg-white/8 border border-white/10 font-display font-semibold text-sm text-white whitespace-nowrap tracking-tight"
+            >
+              {p.name}
+            </span>
+          ))}
+        </div>
+        {marqueeRowB.length > 0 && (
+          <div className="animate-marquee-reverse gap-3.5 px-2">
+            {marqueeRowB.map((p, i) => (
+              <span
+                key={`pb_${p.id}_${i}`}
+                className="px-4 py-1.5 rounded-lg bg-amber-500/12 border border-amber-400/25 font-display font-semibold text-sm text-amber-100 whitespace-nowrap tracking-tight"
+              >
+                {p.name}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Category Filter Bar & Search (Same Crisp Card Container as BrandsBlock) */}
       <div className="space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className={`text-sm ${isDarkBg ? 'text-slate-300' : 'text-slate-600'}`}>
+          <div className={`text-sm font-medium ${isDarkBg ? 'text-slate-300' : 'text-slate-600'}`}>
             Showing <strong className={`font-mono-num ${isDarkBg ? 'text-white' : 'text-[#0B1221]'}`}>{filtered.length}</strong> of{' '}
             <span className="font-mono-num">{products.length}</span> products across{' '}
             <span className="font-mono-num">{categories.length}</span> categories
@@ -320,7 +366,7 @@ export const ProductsBlock: React.FC<ProductsBlockProps> = ({
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search any product (e.g. Yoga, Baby, Rug)..."
               aria-label="Search products"
-              className="w-full pl-9 pr-8 py-2.5 text-sm rounded-xl border border-slate-300 bg-white text-[#0B1221] placeholder:text-slate-400 shadow-xs"
+              className="w-full pl-9 pr-8 py-2.5 text-sm rounded-xl border border-amber-200/90 bg-white text-[#0B1221] placeholder:text-slate-400 shadow-xs"
             />
             {query && (
               <button
@@ -335,7 +381,11 @@ export const ProductsBlock: React.FC<ProductsBlockProps> = ({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter products by category">
+        <div
+          className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl bg-white border border-amber-200/80 shadow-xs w-full"
+          role="tablist"
+          aria-label="Filter products by category"
+        >
           <button
             type="button"
             role="tab"
@@ -344,27 +394,29 @@ export const ProductsBlock: React.FC<ProductsBlockProps> = ({
             className={`px-3.5 py-2 text-xs font-semibold rounded-lg transition-all whitespace-nowrap shrink-0 ${
               selectedCat === 'All'
                 ? 'bg-[#0B1221] text-white shadow-sm'
-                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                : 'text-slate-600 hover:text-[#0B1221] hover:bg-slate-100'
             }`}
           >
-            All ({products.length})
+            All Categories ({products.length})
           </button>
-          {categories.map(([cat, count], idx) => (
-            <button
-              key={cat}
-              type="button"
-              role="tab"
-              aria-selected={selectedCat === cat}
-              onClick={() => setSelectedCat(cat)}
-              className={`px-3.5 py-2 text-xs font-semibold rounded-lg transition-all whitespace-nowrap shrink-0 ${
-                selectedCat === cat
-                  ? `${CAT_ACCENTS[idx % CAT_ACCENTS.length]} shadow-sm`
-                  : 'bg-white border border-slate-200 text-slate-700 hover:border-slate-400'
-              }`}
-            >
-              {cat} ({count})
-            </button>
-          ))}
+          {categories.map(([cat, count], idx) => {
+            const st = PRODUCT_CATEGORY_STYLES[idx % PRODUCT_CATEGORY_STYLES.length];
+            const active = selectedCat === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setSelectedCat(cat)}
+                className={`px-3.5 py-2 text-xs font-semibold rounded-lg transition-all whitespace-nowrap shrink-0 ${
+                  active ? `${st.tab} shadow-sm` : 'text-slate-600 hover:text-[#0B1221] hover:bg-slate-100'
+                }`}
+              >
+                {cat} ({count})
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -405,44 +457,54 @@ export const ProductsBlock: React.FC<ProductsBlockProps> = ({
         </form>
       )}
 
+      {/* Elevated Top-Accent Product Cards (Matching Amazon Brands Style) */}
       {filtered.length === 0 ? (
-        <div className="py-12 text-center border border-dashed border-slate-300 rounded-xl">
+        <div className="py-12 text-center border border-dashed border-amber-300 rounded-xl bg-white">
           <p className="text-sm text-slate-500">No products match “{query}”.</p>
         </div>
       ) : (
-        <div className="space-y-8">
-          {groupedCategories.map(([cat, items], catIdx) => (
-            <div key={cat} className="space-y-3">
-              <div className="flex items-baseline justify-between pb-2.5 border-b border-slate-200">
-                <h3 className="font-display font-bold text-lg text-[#0B1221]">{cat}</h3>
-                <span className="text-xs font-mono-num text-slate-500">{items.length} products</span>
+        <div className="space-y-10">
+          {groupedCategories.map(([cat, items]) => {
+            const st = catStyleMap.get(cat) || PRODUCT_CATEGORY_STYLES[0];
+            return (
+              <div key={cat} className="space-y-4">
+                <div className="flex items-baseline justify-between pb-3 border-b border-slate-200/90">
+                  <h3 className={`font-display font-bold text-xl tracking-tight ${isDarkBg ? 'text-white' : 'text-[#0B1221]'}`}>
+                    {cat}
+                  </h3>
+                  <span className={`text-xs font-mono-num font-semibold ${st.label}`}>
+                    {items.length} {items.length === 1 ? 'Product' : 'Products'}
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3">
+                  {items.map((item) => (
+                    <div
+                      key={item.id}
+                      className={`group relative rounded-xl bg-white border border-slate-200/90 border-t-[3px] ${st.stripe} px-4 py-4 flex flex-col justify-between min-h-[78px] shadow-xs hover:-translate-y-0.5 hover:shadow-md transition-all`}
+                    >
+                      <div className="font-display font-bold text-sm leading-snug tracking-tight text-[#0B1221] break-words">
+                        {item.name}
+                      </div>
+                      <div className={`text-[11px] font-mono-num mt-2 truncate ${st.label}`}>
+                        {cat}
+                      </div>
+
+                      {isEditMode && (
+                        <button
+                          type="button"
+                          onClick={() => handleRemove(item.id)}
+                          aria-label={`Remove ${item.name}`}
+                          className="absolute top-2 right-2 p-1 rounded bg-red-50 text-red-600 hover:bg-red-100"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                    </div>
+                  ))}
+                </div>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2.5">
-                {items.map((item) => (
-                  <div
-                    key={item.id}
-                    className={`relative px-3.5 py-2.5 rounded-xl border text-sm transition-all flex items-center justify-between gap-2 ${
-                      catIdx % 2 === 0
-                        ? 'bg-[#F8FAFC] border-slate-200/80 text-slate-800 hover:bg-blue-50/70 hover:border-blue-300'
-                        : 'bg-[#FFFBEB]/60 border-amber-200/60 text-slate-800 hover:bg-amber-50 hover:border-amber-400'
-                    }`}
-                  >
-                    <span className="leading-snug font-medium">{item.name}</span>
-                    {isEditMode && (
-                      <button
-                        type="button"
-                        onClick={() => handleRemove(item.id)}
-                        aria-label={`Remove ${item.name}`}
-                        className="p-1 rounded text-red-500 hover:bg-red-50 shrink-0"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>

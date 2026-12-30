@@ -1,9 +1,9 @@
 import { AttachmentFile, PortfolioData } from '../types/portfolio';
 
 const DB_NAME = 'dipanjan_ppc_portfolio_db';
-const DB_VERSION = 2;
+const DB_VERSION = 3;
 const STORE_NAME = 'portfolio_store';
-const DATA_KEY = 'portfolio_state_v2';
+const DATA_KEY = 'portfolio_state_v3';
 
 function openDB(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {

@@ -313,19 +313,11 @@ export const SectionRenderer: React.FC<SectionRendererProps> = ({
                 )}
               </div>
               {isAbout && (
-                <div className="px-6 py-4 bg-[#0B1221] border-t border-white/10 text-white flex items-center justify-between gap-3">
-                  <div>
-                    <div className="font-display font-bold text-lg text-white">Dipanjan Das</div>
-                    <div className="text-xs text-amber-300 font-medium">Amazon PPC Expert · Regro Media</div>
+                <div className="px-6 py-4 bg-[#0B1221] border-t border-white/10 text-white">
+                  <div className="font-display font-bold text-lg text-white">Dipanjan Das</div>
+                  <div className="text-sm font-semibold text-amber-300 mt-0.5">
+                    Amazon PPC Expert - 2022 to Current
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => onOpenViewer(section.document || defaultResume, 'Dipanjan Das — Resume PDF')}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold rounded-lg bg-white/10 text-white hover:bg-white/20 border border-white/15 transition-colors whitespace-nowrap shrink-0"
-                  >
-                    <Eye className="w-3.5 h-3.5 text-amber-400" />
-                    Preview CV
-                  </button>
                 </div>
               )}
             </div>

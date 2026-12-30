@@ -3,12 +3,12 @@ import { BrandItem, PortfolioData, ProductItem } from '../types/portfolio';
 export const USER_PHOTO_PATH = '/assets/aistudio/Dipanjan-My_Photo_03718d29.png';
 export const USER_RESUME_PATH = '/assets/aistudio/Amazon_Resume_-_Dipanjan_6a9f440f.pdf';
 
-export const IMG_SP = '/src/assets/images/ads_sponsored_products_1798607032057.jpg';
-export const IMG_SB = '/src/assets/images/ads_sponsored_brands_1798607031293.jpg';
-export const IMG_SD = '/src/assets/images/ads_sponsored_display_1798607033146.jpg';
-export const IMG_SERVICES_HERO = '/src/assets/images/services_intro_hero_1798607032978.jpg';
-export const IMG_CONTACT_CALL = '/src/assets/images/contact_strategy_call_1798607031812.jpg';
-export const IMG_DATA_PREVIEW = '/src/assets/images/data_analysis_preview_1798607034186.jpg';
+export const IMG_SP = '/src/assets/images/amazon_sp_ads_1798609203252.jpg';
+export const IMG_SB = '/src/assets/images/amazon_sb_ads_1798609205480.jpg';
+export const IMG_SD = '/src/assets/images/amazon_sd_ads_1798609204300.jpg';
+export const IMG_SERVICES_HERO = '/src/assets/images/amazon_services_hero_1798609206275.jpg';
+export const IMG_CONTACT_CALL = '/src/assets/images/amazon_contact_call_1798609206881.jpg';
+export const IMG_DATA_PREVIEW = '/src/assets/images/amazon_excel_analytics_1798609207330.jpg';
 
 const RAW_BRANDS: { marketplace: 'USA' | 'UK' | 'India'; names: string[] }[] = [
   {
@@ -521,7 +521,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       title: 'I Worked On These Products',
       subtitle: 'Deep advertising familiarity across home & office, kitchenware, fitness & ergonomics, baby & kids, seasonal party goods, skincare, pet care, and pest control.',
       products: DEFAULT_PRODUCTS,
-      style: { bgTheme: 'white', headingSize: 'xl', bodySize: 'base' },
+      style: { bgTheme: 'amber-light', headingSize: 'xl', bodySize: 'base' },
     },
     {
       id: 'exp_sales_proof',
