@@ -17,6 +17,12 @@ export const REPORT_IMG_7 = '/assets/aistudio/7_-_Category_Performance_Report_8b
 export const REPORT_IMG_8 = '/assets/aistudio/8_-_ASIN_Performance_Report_0780d656.png';
 export const REPORT_IMG_9 = '/assets/aistudio/9_-_Hourly_Analysis_Report_501ef90f.png';
 
+export const TOOL_IMG_1 = '/assets/aistudio/1_-_Helium10_fc91d4e6.png';
+export const TOOL_IMG_2 = '/assets/aistudio/2_-_Drona_393383e0.png';
+export const TOOL_IMG_3 = '/assets/aistudio/3_-_Pacvue_a22d5dd7.png';
+export const TOOL_IMG_4 = '/assets/aistudio/4_-_Amazon_Pi_5094c71f.png';
+export const TOOL_IMG_5 = '/assets/aistudio/5_-_Amazon_Creative_Studio_65de8c67.png';
+
 export const IMG_SP = '/src/assets/images/amazon_sp_ads_1798609203252.jpg';
 export const IMG_SB = '/src/assets/images/amazon_sb_ads_1798609205480.jpg';
 export const IMG_SD = '/src/assets/images/amazon_sd_ads_1798609204300.jpg';
@@ -678,64 +684,55 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       navLabel: 'Tools I Use',
       sectionIndex: '08',
       type: 'tools-rows',
+      layout: 'full-image',
       kicker: 'Advertising Tech Stack',
       title: 'Tools I Use for Amazon Ads',
-      subtitle: 'Hands-on operational experience with leading Amazon research, analytics, automation, and creative intelligence platforms.',
+      subtitle: 'Hands-on operational experience with leading Amazon research, analytics, automation, and creative platforms. Click Enlarge on any tool screenshot to view full size or Download to save a copy.',
       rows: [
         {
-          id: 'tool_helium10',
-          kicker: 'Keyword & Market Research',
+          id: 'tool_row_1',
+          kicker: 'Tool 01 · Keyword & Market Research',
           title: 'Helium10',
-          description: 'Keyword research, competitor reverse-ASIN analysis, search volume validation, and SEO listing keyword mapping prior to launching SP, SB, and SD campaigns.',
-          visualKey: 'tool-helium10',
-          highlights: [
-            { label: 'Primary Use', value: 'Keyword Research & SEO' },
-            { label: 'Workflow', value: 'Launch & Harvesting' },
-          ],
+          description: '',
+          imageUrl: TOOL_IMG_1,
+          imageAlt: 'Helium10 platform overview screenshot',
+          uploadedAtLabel: '1 of 5',
         },
         {
-          id: 'tool_drona',
-          kicker: 'Amazon Analytics & PPC Management',
+          id: 'tool_row_2',
+          kicker: 'Tool 02 · Amazon Advertising Manager',
           title: 'Drona',
-          description: 'Campaign monitoring, automated performance tracking, SKU-level insights, and structured reporting to catch underperforming targets early.',
-          visualKey: 'tool-drona',
-          highlights: [
-            { label: 'Primary Use', value: 'PPC Monitoring & Insights' },
-            { label: 'Workflow', value: 'Daily Optimization' },
-          ],
+          description: '',
+          imageUrl: TOOL_IMG_2,
+          imageAlt: 'Drona Amazon advertising manager overview screenshot',
+          uploadedAtLabel: '2 of 5',
         },
         {
-          id: 'tool_pacvue',
-          kicker: 'Enterprise Retail Media Platform',
+          id: 'tool_row_3',
+          kicker: 'Tool 03 · Enterprise Retail Media',
           title: 'Pacvue',
-          description: 'Enterprise-grade rule-based bidding, budget pacing, share-of-voice tracking, and multi-marketplace campaign execution across SP, SB, and SD.',
-          visualKey: 'tool-pacvue',
-          highlights: [
-            { label: 'Primary Use', value: 'Enterprise Bid & Budget Rules' },
-            { label: 'Workflow', value: 'Scale & Governance' },
-          ],
+          description: '',
+          imageUrl: TOOL_IMG_3,
+          imageAlt: 'Pacvue performance, efficiency, and awareness dashboard screenshot',
+          uploadedAtLabel: '3 of 5',
         },
         {
-          id: 'tool_amazon_pi',
-          kicker: 'Category & Consumer Intelligence',
+          id: 'tool_row_4',
+          kicker: 'Tool 04 · Category & Consumer Insights',
           title: 'Amazon Pi',
-          description: 'Deep Amazon category intelligence to examine brand share, shopper behavior trends, search demand, and expansion opportunities before investing budget.',
-          visualKey: 'tool-amazon-pi',
-          highlights: [
-            { label: 'Primary Use', value: 'Category & Demand Research' },
-            { label: 'Workflow', value: 'Strategic Planning' },
-          ],
+          description: '',
+          imageUrl: TOOL_IMG_4,
+          imageAlt: 'Amazon Pi brand summary and insights dashboard screenshot',
+          uploadedAtLabel: '4 of 5',
         },
         {
-          id: 'tool_creative_agent',
-          kicker: 'Next-Gen Ad Creative',
-          title: 'Amazon Creative Agent',
-          description: 'Testing and deploying Amazon AI Creative Agent assets to accelerate ad creative iteration for Sponsored Brands, Sponsored Display, and Audience campaigns.',
-          visualKey: 'tool-creative-agent',
-          highlights: [
-            { label: 'Primary Use', value: 'AI-Assisted Ad Creatives' },
-            { label: 'Workflow', value: 'Testing & Creative Refresh' },
-          ],
+          id: 'tool_row_5',
+          kicker: 'Tool 05 · AI Creative Tools',
+          title: 'Amazon Creative Studio',
+          description: '',
+          imageUrl: TOOL_IMG_5,
+          imageAlt: 'Amazon Creative Studio image and video generator screenshot',
+          uploadedAtLabel: '5 of 5',
         },
       ],
       style: { bgTheme: 'indigo', headingSize: 'xl', bodySize: 'base' },
