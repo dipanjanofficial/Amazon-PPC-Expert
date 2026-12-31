@@ -13,9 +13,11 @@ import {
   Edit3,
   ExternalLink,
   Eye,
+  FilePlus2,
   FileSearch,
   FileText,
   Plus,
+  Rocket,
   Sliders,
   Sparkles,
   Trash2,
@@ -134,7 +136,7 @@ const ACCOUNT_TASKS = [
   },
   {
     num: '04',
-    title: 'Ads Optimization',
+    title: 'Campaign Optimization',
     description:
       "I optimize Amazon Ads Campaigns every week according to the Client's given Target Spend, ACOS, Sales and TACOS to increase sales and achieve client's given target.",
     borderCls: 'border-t-indigo-600',
@@ -181,6 +183,26 @@ const ACCOUNT_TASKS = [
     badgeCls: 'bg-teal-600 text-white',
     iconCls: 'text-teal-700 bg-teal-50',
     Icon: Sparkles,
+  },
+  {
+    num: '09',
+    title: 'Campaign Creation',
+    description:
+      'I prepare New Campaign for Newly Launched Products and Existing Top Selling Products to Scale Campaigns and increase sales while maintaining ACOS and TACOS.',
+    borderCls: 'border-t-violet-600',
+    badgeCls: 'bg-violet-600 text-white',
+    iconCls: 'text-violet-700 bg-violet-50',
+    Icon: Rocket,
+  },
+  {
+    num: '10',
+    title: 'Listing Creation',
+    description:
+      'If there is a Requirement to create New Listing, so I prepare for new Listing Creation sheet by following Amazon SEO and I create New Listing.',
+    borderCls: 'border-t-cyan-600',
+    badgeCls: 'bg-cyan-600 text-white',
+    iconCls: 'text-cyan-700 bg-cyan-50',
+    Icon: FilePlus2,
   },
 ];
 
@@ -621,7 +643,7 @@ export const SectionRenderer: React.FC<SectionRendererProps> = ({
                         EARLY-MOVER TESTING
                       </span>
                       <h3 className="font-display font-bold text-2xl sm:text-[1.75rem] text-white tracking-tight leading-snug mb-3">
-                        New Amazon Ads Features Tested
+                        New Features Tested in Amazon
                       </h3>
                       <p className="text-base font-medium text-emerald-50/95 mb-6 leading-relaxed">
                         Hands-on testing of newly rolled-out Amazon Advertising tools to capture early-mover advantage for client brands.

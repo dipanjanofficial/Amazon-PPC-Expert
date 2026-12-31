@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24" />
+      <stop offset="52%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0B1221" flood-opacity="0.22" />
+    </filter>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)" />
+  <rect x="3" y="3" width="58" height="58" rx="14" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="2" />
+  <g filter="url(#shadow)">
+    <rect x="12" y="36" width="9" height="15" rx="2.5" fill="#0B1221" fill-opacity="0.9" />
+    <rect x="25.5" y="26.5" width="9" height="24.5" rx="2.5" fill="#0B1221" fill-opacity="0.95" />
+    <rect x="39" y="16" width="9" height="35" rx="2.5" fill="#0B1221" />
+    <path
+      d="M12.5 28.5L28 19L37.5 24L51.5 11.5M51.5 11.5H42.5M51.5 11.5V20.5"
+      stroke="#FFFFFF"
+      stroke-width="4.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </g>
+</svg>
